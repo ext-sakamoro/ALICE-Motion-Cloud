@@ -317,6 +317,8 @@ async fn main() {
     let addr: SocketAddr = addr_str.parse().expect("invalid MOTION_ADDR");
 
     info!("ALICE Motion Engine listening on {}", addr);
-    let listener = tokio::net::TcpListener::bind(addr).await.expect("bind failed");
+    let listener = tokio::net::TcpListener::bind(addr)
+        .await
+        .expect("bind failed");
     axum::serve(listener, app).await.expect("server error");
 }
